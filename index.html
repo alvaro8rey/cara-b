@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Cara B · Únete a la sala</title>
+<style>
+  :root { --ink:#14110f; --cream:#f1e8d9; --signal:#ff5a2c; --dim:#a39a8c; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--ink); color:var(--cream); font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; }
+  main { width:100%; max-width:420px; padding:32px 24px; text-align:center; }
+  h1 { font-size:64px; line-height:.9; margin:0 0 6px; letter-spacing:-1px; text-transform:uppercase; font-weight:900; }
+  h1 span { color:var(--signal); }
+  .sub { color:var(--dim); margin:0 0 28px; font-style:italic; }
+  .code { font:700 44px/1 ui-monospace,Menlo,monospace; letter-spacing:10px; padding:18px 0 18px 10px;
+          background:var(--cream); color:var(--ink); border-radius:18px; margin:0 0 22px; }
+  .btn { display:block; width:100%; padding:18px; border-radius:16px; font-size:18px; font-weight:800;
+         text-transform:uppercase; letter-spacing:1px; text-decoration:none; margin-bottom:12px; }
+  .primary { background:var(--signal); color:var(--ink); box-shadow:0 5px 0 #a73a18; }
+  .ghost { border:2px solid #4a423a; color:var(--cream); }
+  .note { color:var(--dim); font-size:14px; margin-top:18px; line-height:1.4; }
+  #nocode { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cara <span>B</span></h1>
+  <p class="sub">el duelo musical</p>
+
+  <div id="withcode">
+    <p class="sub" style="margin-bottom:12px">Te han invitado a una sala</p>
+    <div class="code" id="code"></div>
+    <a class="btn primary" id="open" href="#">Abrir en Cara B</a>
+    <a class="btn ghost" id="store" href="#">Descargar la app</a>
+    <p class="note" id="hint">Si ya tienes la app, se abrirá sola. Si no, descárgala y vuelve a escanear el QR.</p>
+  </div>
+
+  <div id="nocode">
+    <a class="btn ghost" id="store2" href="#">Descargar la app</a>
+  </div>
+</main>
+
+<script>
+  // ⚠️ Cuando la app esté en la App Store, pega aquí su enlace (https://apps.apple.com/app/id0000000000).
+  // Mientras esté vacío, la página dirá que la app llega pronto.
+  const APP_STORE_URL = "";
+
+  const params = new URLSearchParams(location.search);
+  const code = (params.get("c") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const deepLink = code ? "carab://join?code=" + code : "carab://";
+
+  function setupStore(el) {
+    if (APP_STORE_URL) { el.href = APP_STORE_URL; }
+    else { el.textContent = "Próximamente en la App Store"; el.removeAttribute("href"); el.style.opacity = .6; }
+  }
+
+  if (code) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = deepLink;
+    setupStore(document.getElementById("store"));
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      // Intenta abrir la app directamente (si no está instalada, no pasa nada y se ve esta página).
+      setTimeout(() => { location.href = deepLink; }, 300);
+    } else {
+      document.getElementById("hint").textContent = "Cara B es una app para iPhone. Ábrela desde tu iPhone.";
+    }
+  } else {
+    document.getElementById("withcode").style.display = "none";
+    document.getElementById("nocode").style.display = "block";
+    setupStore(document.getElementById("store2"));
+  }
+</script>
+</body>
+</html>
