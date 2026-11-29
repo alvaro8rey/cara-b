@@ -14,12 +14,15 @@
 <body>
 <main>
   <h1>Esa página no existe</h1>
-  <p><a href="/">Ir a Cara B</a></p>
+  <p><a id="home" href="./">Ir a Cara B</a></p>
 </main>
 <script>
-  // tudominio.es/ABCDE → abre la página de unirse a la sala con ese código.
-  const path = location.pathname.replace(/^\/+|\/+$/g, "");
-  if (/^[A-Za-z0-9]{4,8}$/.test(path)) location.replace("/?c=" + path.toUpperCase());
+  // La web puede estar en la raíz (carabgame.es) o en una subcarpeta (alvaro8rey.github.io/cara-b/).
+  const base = location.pathname.startsWith("/cara-b/") ? "/cara-b/" : "/";
+  document.getElementById("home").href = base;
+  // carabgame.es/ABCDE → abre la página de unirse a la sala con ese código.
+  const path = location.pathname.slice(base.length).replace(/\/+$/g, "");
+  if (/^[A-Za-z0-9]{4,8}$/.test(path)) location.replace(base + "?c=" + path.toUpperCase());
 </script>
 </body>
 </html>
