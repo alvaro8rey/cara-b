@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Cara B · Únete a la sala</title>
+<title>Cara B · el duelo musical</title>
+<meta name="description" content="Cara B, el duelo musical: adivina si la canción es de antes o de después. Juega con tus amigos o tú solo.">
 <style>
   :root { --ink:#14110f; --cream:#f1e8d9; --signal:#ff5a2c; --dim:#a39a8c; }
   * { box-sizing: border-box; }
@@ -22,6 +23,8 @@
   .ghost { border:2px solid #4a423a; color:var(--cream); }
   .note { color:var(--dim); font-size:14px; margin-top:18px; line-height:1.4; }
   #nocode { display:none; }
+  .foot { margin-top:26px; font-size:13px; color:var(--dim); }
+  .foot a { color:var(--dim); margin:0 8px; }
 </style>
 </head>
 <body>
@@ -33,38 +36,55 @@
     <p class="sub" style="margin-bottom:12px">Te han invitado a una sala</p>
     <div class="code" id="code"></div>
     <a class="btn primary" id="open" href="#">Abrir en Cara B</a>
-    <a class="btn ghost" id="store" href="#">Descargar la app</a>
-    <p class="note" id="hint">Si ya tienes la app, se abrirá sola. Si no, descárgala y vuelve a escanear el QR.</p>
+    <div id="store"></div>
+    <p class="note" id="hint">Si ya tienes la app, se abrirá sola. Si no, descárgala y vuelve a abrir este enlace.</p>
   </div>
 
   <div id="nocode">
-    <a class="btn ghost" id="store2" href="#">Descargar la app</a>
+    <div id="store2"></div>
   </div>
+  <p class="foot"><a href="/privacidad.html">Privacidad</a>·<a href="/soporte.html">Soporte</a></p>
 </main>
 
 <script>
-  // ⚠️ Cuando la app esté en la App Store, pega aquí su enlace (https://apps.apple.com/app/id0000000000).
-  // Mientras esté vacío, la página dirá que la app llega pronto.
+  // ⚠️ Cuando las apps estén publicadas, pega aquí sus enlaces:
+  //   App Store:   https://apps.apple.com/app/id0000000000
+  //   Google Play: https://play.google.com/store/apps/details?id=com.tu.paquete
+  // Mientras estén vacíos, la página dirá que llegan pronto.
   const APP_STORE_URL = "";
+  const PLAY_STORE_URL = "";
 
   const params = new URLSearchParams(location.search);
   const code = (params.get("c") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   const deepLink = code ? "carab://join?code=" + code : "carab://";
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua);
+  const isAndroid = /Android/.test(ua);
 
-  function setupStore(el) {
-    if (APP_STORE_URL) { el.href = APP_STORE_URL; }
-    else { el.textContent = "Próximamente en la App Store"; el.removeAttribute("href"); el.style.opacity = .6; }
+  // Botón de descarga según el móvil (en un ordenador, los dos).
+  function setupStore(box) {
+    box.innerHTML = "";
+    const stores = [];
+    if (!isAndroid) stores.push(["App Store", APP_STORE_URL]);
+    if (!isIOS) stores.push(["Google Play", PLAY_STORE_URL]);
+    stores.forEach(([name, url]) => {
+      const a = document.createElement("a");
+      a.className = "btn ghost";
+      if (url) { a.href = url; a.textContent = "Descargar en " + name; }
+      else { a.textContent = "Próximamente en " + name; a.style.opacity = .6; }
+      box.appendChild(a);
+    });
   }
 
   if (code) {
     document.getElementById("code").textContent = code;
     document.getElementById("open").href = deepLink;
     setupStore(document.getElementById("store"));
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    if (isIOS || isAndroid) {
       // Intenta abrir la app directamente (si no está instalada, no pasa nada y se ve esta página).
       setTimeout(() => { location.href = deepLink; }, 300);
     } else {
-      document.getElementById("hint").textContent = "Cara B es una app para iPhone. Ábrela desde tu iPhone.";
+      document.getElementById("hint").textContent = "Cara B es una app para móvil. Abre este enlace desde tu móvil o escribe el código en la app.";
     }
   } else {
     document.getElementById("withcode").style.display = "none";
