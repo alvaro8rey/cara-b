@@ -115,3 +115,4 @@ footer a { text-decoration:none; margin-right:18px; } footer a:hover { color:var
   .steps, .modes { grid-template-columns:1fr; }
   .top nav a:not(:last-child) { display:none; }
 }
+.page a.btn { color:var(--ink); text-decoration:none; }
