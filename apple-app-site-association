@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["99B6P28FRP.com.ARG.Cara-B"],
+        "components": [
+          { "/": "/", "?": { "c": "*" }, "comment": "Enlace de sala: carabgame.es/?c=ABCDE" },
+          { "/": "/?????", "comment": "Enlace corto: carabgame.es/ABCDE" }
+        ]
+      }
+    ]
+  }
+}
