@@ -2,24 +2,44 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Cara B</title>
-<style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#14110f; color:#f1e8d9;
-         font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; text-align:center; padding:24px; }
-  a { color:#ff5a2c; }
-</style>
+<meta name="theme-color" content="#14110f">
+<title>Cara B · Página no encontrada</title>
+<meta name="description" content="Esta página no existe.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1>Esa página no existe</h1>
-  <p><a id="home" href="./">Ir a Cara B</a></p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" id="brand" href="./"><img src="img/apple-touch-icon.png" alt=""><b>Cara <span>B</span></b></a>
+    <nav><a href="./">Inicio</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+  </header>
+</div>
+<main class="page" style="text-align:center;padding-top:40px">
+  <img src="img/record_b.svg" alt="" style="width:min(260px,60vw);margin:0 auto 10px;display:block">
+  <p class="mono" style="color:var(--signal)">Error 404</p>
+  <h1>Disco <span>rayado</span></h1>
+  <p class="sub serif">Esa página no existe.</p>
+  <a class="btn primary" id="home" href="./">Ir a Cara B</a>
 </main>
+
+<footer>
+  <div class="wrap row">
+    <span><b style="color:var(--cream)">Cara B</b> · el duelo musical</span>
+    <span><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a><a href="mailto:info@carabgame.es">info@carabgame.es</a></span>
+  </div>
+</footer>
 <script>
   // La web puede estar en la raíz (carabgame.es) o en una subcarpeta (alvaro8rey.github.io/cara-b/).
   const base = location.pathname.startsWith("/cara-b/") ? "/cara-b/" : "/";
-  document.getElementById("home").href = base;
+  // Con rutas absolutas, las páginas internas se resuelven contra la base real.
+  document.querySelectorAll('link[href],img[src],a[href]').forEach(el => {
+    const attr = el.hasAttribute("href") ? "href" : "src", v = el.getAttribute(attr);
+    if (v && !/^(https?:|mailto:|#|\/)/.test(v)) el.setAttribute(attr, base + (v === "./" ? "" : v));
+  });
   // carabgame.es/ABCDE → abre la página de unirse a la sala con ese código.
   const path = location.pathname.slice(base.length).replace(/\/+$/g, "");
   if (/^[A-Za-z0-9]{4,8}$/.test(path)) location.replace(base + "?c=" + path.toUpperCase());

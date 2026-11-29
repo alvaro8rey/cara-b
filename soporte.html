@@ -2,35 +2,44 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110f">
 <title>Cara B · Soporte</title>
-<style>
-  :root { --ink:#14110f; --cream:#f1e8d9; --signal:#ff5a2c; --dim:#a39a8c; }
-  body { margin:0; background:var(--ink); color:var(--cream); font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; line-height:1.55; }
-  main { max-width:640px; margin:0 auto; padding:40px 24px 60px; }
-  h1 { font-size:44px; text-transform:uppercase; margin:0 0 8px; } h1 span { color:var(--signal); }
-  h2 { font-size:20px; margin:32px 0 6px; }
-  p, li { color:var(--cream); } .dim { color:var(--dim); }
-  a { color:var(--signal); }
-</style>
+<meta name="description" content="Ayuda y contacto de Cara B, el duelo musical.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1>Cara <span>B</span> · Soporte</h1>
-  <p class="dim">¿Algo no funciona o tienes una idea? Escríbenos.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt=""><b>Cara <span>B</span></b></a>
+    <nav><a href="./">Inicio</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+  </header>
+</div>
+<main class="page">
+  <p class="mono" style="color:var(--signal)">Ayuda</p>
+  <h1>Sopor<span>te</span></h1>
+  <p class="sub serif">¿Algo no funciona o tienes una idea? Escríbenos.</p>
 
-  <h2>Contacto</h2>
-  <p><a href="mailto:info@carabgame.es">info@carabgame.es</a></p>
-  <p class="dim">Te respondemos en cuanto podamos. Si es un fallo, cuéntanos qué móvil tienes y qué estabas haciendo.</p>
+  <div class="contact">
+    <a class="btn primary" href="mailto:info@carabgame.es">info@carabgame.es</a>
+    <p>Te respondemos en cuanto podamos. Si es un fallo, cuéntanos qué móvil tienes y qué estabas haciendo.</p>
+  </div>
 
   <h2>Preguntas frecuentes</h2>
-  <p><strong>No me deja entrar en una sala.</strong> Comprueba que el código tiene 5 caracteres, que la sala no esté llena (máximo 16 jugadores) y que la partida no haya empezado ya.</p>
-  <p><strong>No suena la música.</strong> La música suena solo en el móvil del anfitrión. Los demás solo responden.</p>
-  <p><strong>Se ha cortado la conexión.</strong> Vuelve a entrar a la sala con el mismo código y el mismo nombre: la app te devuelve a tu sitio.</p>
-  <p><strong>Quiero borrar mi cuenta y mis datos.</strong> Escríbenos a <a href="mailto:info@carabgame.es">info@carabgame.es</a> desde donde nos contactes y los eliminamos.</p>
-
-  <p class="dim" style="margin-top:36px"><a href="./">Inicio</a> · <a href="privacidad.html">Política de privacidad</a></p>
+  <div class="faq"><p><strong>No me deja entrar en una sala</strong>Comprueba que el código tiene 5 caracteres, que la sala no esté llena (máximo 16 jugadores) y que la partida no haya empezado ya.</p></div>
+  <div class="faq"><p><strong>No suena la música</strong>La música suena solo en el móvil del anfitrión. Los demás solo responden.</p></div>
+  <div class="faq"><p><strong>Se ha cortado la conexión</strong>Vuelve a entrar a la sala con el mismo código y el mismo nombre: la app te devuelve a tu sitio.</p></div>
+  <div class="faq"><p><strong>Quiero borrar mi cuenta y mis datos</strong>Escríbenos a <a href="mailto:info@carabgame.es">info@carabgame.es</a> y los eliminamos.</p></div>
 </main>
+
+<footer>
+  <div class="wrap row">
+    <span><b style="color:var(--cream)">Cara B</b> · el duelo musical</span>
+    <span><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a><a href="mailto:info@carabgame.es">info@carabgame.es</a></span>
+  </div>
+</footer>
 </body>
 </html>

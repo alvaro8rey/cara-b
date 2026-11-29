@@ -4,47 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110f">
 <title>Cara B · el duelo musical</title>
-<meta name="description" content="Cara B, el duelo musical: adivina si la canción es de antes o de después. Juega con tus amigos o tú solo.">
-<style>
-  :root { --ink:#14110f; --cream:#f1e8d9; --signal:#ff5a2c; --dim:#a39a8c; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:var(--ink); color:var(--cream); font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; }
-  main { width:100%; max-width:420px; padding:32px 24px; text-align:center; }
-  h1 { font-size:64px; line-height:.9; margin:0 0 6px; letter-spacing:-1px; text-transform:uppercase; font-weight:900; }
-  h1 span { color:var(--signal); }
-  .sub { color:var(--dim); margin:0 0 28px; font-style:italic; }
-  .code { font:700 44px/1 ui-monospace,Menlo,monospace; letter-spacing:10px; padding:18px 0 18px 10px;
-          background:var(--cream); color:var(--ink); border-radius:18px; margin:0 0 22px; }
-  .btn { display:block; width:100%; padding:18px; border-radius:16px; font-size:18px; font-weight:800;
-         text-transform:uppercase; letter-spacing:1px; text-decoration:none; margin-bottom:12px; }
-  .primary { background:var(--signal); color:var(--ink); box-shadow:0 5px 0 #a73a18; }
-  .ghost { border:2px solid #4a423a; color:var(--cream); }
-  .note { color:var(--dim); font-size:14px; margin-top:18px; line-height:1.4; }
-  #nocode { display:none; }
-  .foot { margin-top:26px; font-size:13px; color:var(--dim); }
-  .foot a { color:var(--dim); margin:0 8px; }
-</style>
+<meta name="description" content="Cara B, el duelo musical: suena una canción y adivinas si es de antes o de después que la anterior. Juega con tus amigos en persona o tú solo, con más de 2.000 canciones de los 50 a hoy.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cara B">
+<meta property="og:title" content="Cara B · el duelo musical">
+<meta property="og:description" content="¿Antes o después? Suena una canción y tú adivinas. Para jugar con amigos, en persona.">
+<meta property="og:image" content="https://carabgame.es/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1>Cara <span>B</span></h1>
-  <p class="sub">el duelo musical</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt=""><b>Cara <span>B</span></b></a>
+    <nav><a href="#como">Cómo se juega</a><a href="#modos">Modos</a><a href="soporte.html">Soporte</a></nav>
+  </header>
 
-  <div id="withcode">
-    <p class="sub" style="margin-bottom:12px">Te han invitado a una sala</p>
-    <div class="code" id="code"></div>
-    <a class="btn primary" id="open" href="#">Abrir en Cara B</a>
-    <div id="store"></div>
-    <p class="note" id="hint">Si ya tienes la app, se abrirá sola. Si no, descárgala y vuelve a abrir este enlace.</p>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="mono">El duelo musical</p>
+        <h1>¿Antes<br>o <em>después</em>?</h1>
+        <p class="lead serif">Suena una canción. Tú adivinas si es de antes o de después que la anterior.</p>
+        <div class="stores" id="stores"></div>
+        <p class="small mono">Sin cuentas · sin registros</p>
+      </div>
 
-  <div id="nocode">
-    <div id="store2"></div>
+      <div class="join" id="join">
+        <p class="mono kicker">Te han invitado a una sala</p>
+        <div class="ticket"><span class="mono">Código de sala</span><div class="code" id="code"></div></div>
+        <a class="btn primary" id="open" href="#">Abrir en Cara B</a>
+        <div class="stores" id="joinstores"></div>
+        <p class="note" id="hint">Si ya tienes la app, se abrirá sola. Si no, descárgala y vuelve a abrir este enlace.</p>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <img class="record" src="img/record_b.svg" alt="">
+        <img class="arm" src="img/tonearm.svg" alt="">
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="block" id="como">
+  <div class="wrap">
+    <div class="head">
+      <p class="mono">Cómo se juega</p>
+      <h2>Tres pasos y a <span style="color:var(--signal)">discutir</span></h2>
+      <p>Pensado para jugar en persona: la música suena en el móvil del anfitrión y todos responden en el suyo.</p>
+    </div>
+    <div class="steps">
+      <article class="card"><img class="icon" src="img/vu_meter.svg" alt=""><span class="num">01</span><h3>Suena una canción</h3><p>Escuchas un fragmento sin saber qué es. Solo conoces la canción anterior y su año.</p></article>
+      <article class="card"><img class="icon" src="img/cassette.svg" alt=""><span class="num">02</span><h3>¿Antes o después?</h3><p>Elige si la que acaba de sonar es anterior o posterior. Puedes jugarte extras: artista, título y año exacto.</p></article>
+      <article class="card"><img class="icon" src="img/trophy.svg" alt=""><span class="num">03</span><h3>Gana el que más sabe</h3><p>Puntos por acertar y por rapidez. Quien más puntos tenga al final, al podio.</p></article>
+    </div>
   </div>
-  <p class="foot"><a href="privacidad.html">Privacidad</a>·<a href="soporte.html">Soporte</a></p>
-</main>
+</section>
+
+<section class="block" id="modos">
+  <div class="wrap">
+    <div class="head">
+      <p class="mono">Modos</p>
+      <h2>Elige cómo jugar</h2>
+    </div>
+    <div class="modes">
+      <article class="card"><img class="icon" src="img/disc_coin.svg" alt=""><h3>Con amigos</h3><p>Crea una sala, comparte el código o el QR y juega con hasta 16 personas. Modo Puntos o Eliminación, con discos para usar escudo, pista o atacar.</p><div class="tags"><span class="tag">Hasta 16</span><span class="tag">Escudo</span><span class="tag">Ataques</span></div></article>
+      <article class="card"><img class="icon" src="img/flame_streak.svg" alt=""><h3>Desafío sin fallar</h3><p>Tú solo contra tu racha: un fallo y se acaba. Ranking por décadas y un reto diario igual para todos.</p><div class="tags"><span class="tag">Reto diario</span><span class="tag">Ranking</span><span class="tag">Por décadas</span></div></article>
+      <article class="card"><img class="icon" src="img/crown.svg" alt=""><h3>Más de 2.000 canciones</h3><p>De los años 50 a hoy: rock, pop, soul, urbano, electrónica y mucha música en español. Filtra por década, género o solo España.</p><div class="tags"><span class="tag">Años 50 → hoy</span><span class="tag">Con filtros</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap">
+    <img class="cas" src="img/cassette.svg" alt="">
+    <h2>Dale la vuelta<br>al disco</h2>
+    <div class="stores" id="stores2"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span><b style="color:var(--cream)">Cara B</b> · el duelo musical</span>
+    <span><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a><a href="mailto:info@carabgame.es">info@carabgame.es</a></span>
+  </div>
+</footer>
 
 <script>
   // ⚠️ Cuando las apps estén publicadas, pega aquí sus enlaces:
@@ -62,34 +110,32 @@
   const isAndroid = /Android/.test(ua);
 
   // Botón de descarga según el móvil (en un ordenador, los dos).
-  function setupStore(box) {
+  function setupStores(box) {
     box.innerHTML = "";
     const stores = [];
     if (!isAndroid) stores.push(["App Store", APP_STORE_URL]);
     if (!isIOS) stores.push(["Google Play", PLAY_STORE_URL]);
-    stores.forEach(([name, url]) => {
+    stores.forEach(([name, url], i) => {
       const a = document.createElement("a");
-      a.className = "btn ghost";
+      a.className = "btn " + (i === 0 && !url ? "ghost soon" : url ? "primary" : "ghost soon");
       if (url) { a.href = url; a.textContent = "Descargar en " + name; }
-      else { a.textContent = "Próximamente en " + name; a.style.opacity = .6; }
+      else { a.textContent = "Próximamente en " + name; }
       box.appendChild(a);
     });
   }
+  ["stores", "stores2", "joinstores"].forEach(id => setupStores(document.getElementById(id)));
 
   if (code) {
+    document.body.classList.add("has-code");
+    document.title = "Cara B · Únete a la sala " + code;
     document.getElementById("code").textContent = code;
     document.getElementById("open").href = deepLink;
-    setupStore(document.getElementById("store"));
     if (isIOS || isAndroid) {
       // Intenta abrir la app directamente (si no está instalada, no pasa nada y se ve esta página).
       setTimeout(() => { location.href = deepLink; }, 300);
     } else {
       document.getElementById("hint").textContent = "Cara B es una app para móvil. Abre este enlace desde tu móvil o escribe el código en la app.";
     }
-  } else {
-    document.getElementById("withcode").style.display = "none";
-    document.getElementById("nocode").style.display = "block";
-    setupStore(document.getElementById("store2"));
   }
 </script>
 </body>

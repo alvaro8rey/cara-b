@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect x="3" y="3" width="314" height="194" rx="16" fill="#1E1A17" stroke="#2D2723" stroke-width="3"/>
+  <rect x="14" y="14" width="292" height="172" rx="10" fill="#F2E9D8"/>
+  <path d="M30 186 V172 C30 120 80 70 160 70 C240 70 290 120 290 172 V186 Z" fill="#E3D8C2"/>
+  <path d="M56.6 132.4 A110 110 0 0 1 197.6 66.6" fill="none" stroke="#14110F" stroke-width="10"/>
+  <path d="M197.6 66.6 A110 110 0 0 1 237.8 92.2" fill="none" stroke="#F5B83D" stroke-width="10"/>
+  <path d="M237.8 92.2 A110 110 0 0 1 263.4 132.4" fill="none" stroke="#FF5A2B" stroke-width="10"/>
+  <g stroke="#14110F" stroke-width="2.5" stroke-linecap="round">
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(-70 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(-50 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(-30 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(-10 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(10 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(30 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(50 160 170)"/>
+    <line x1="160" y1="44" x2="160" y2="56" transform="rotate(70 160 170)"/>
+  </g>
+  <rect x="140" y="124" width="40" height="18" rx="4" fill="#14110F" fill-opacity="0"/>
+  <line x1="160" y1="170" x2="160" y2="60" stroke="#FF5A2B" stroke-width="3.5" stroke-linecap="round" transform="rotate(28 160 170)"/>
+  <rect x="120" y="164" width="80" height="26" fill="#1E1A17"/>
+  <circle cx="160" cy="172" r="13" fill="#1E1A17"/>
+  <circle cx="160" cy="172" r="5" fill="#F2E9D8"/>
+</svg>
