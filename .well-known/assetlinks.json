@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.arg.carab",
+      "sha256_cert_fingerprints": [
+        "A5:CC:47:57:DF:02:99:90:13:28:5E:90:42:E8:43:BD:77:75:C5:4D:38:2C:0E:69:B1:1F:9F:64:A6:BD:92:CC"
+      ]
+    }
+  }
+]
