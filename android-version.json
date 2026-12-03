@@ -1,6 +1,6 @@
 {
-    "build":  5,
-    "version":  "1.4",
-    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.4/Cara-B.apk",
-    "notes":  "Comprobación automática de actualizaciones al abrir y instalador más robusto"
+    "build":  6,
+    "version":  "1.5",
+    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.5/Cara-B.apk",
+    "notes":  "Prueba de actualización automática"
 }
