@@ -1,6 +1,6 @@
 {
-    "build":  4,
-    "version":  "1.3",
-    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.3/Cara-B.apk",
-    "notes":  "Textos nuevos, ficha de Entrenamiento con la insignia de Deezer, tiradores en las hojas y logos más pequeños."
+    "build":  5,
+    "version":  "1.4",
+    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.4/Cara-B.apk",
+    "notes":  "Comprobación automática de actualizaciones al abrir y instalador más robusto"
 }
