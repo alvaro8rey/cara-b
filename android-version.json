@@ -1,6 +1,6 @@
 {
-    "build":  6,
-    "version":  "1.5",
-    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.5/Cara-B.apk",
-    "notes":  "Prueba de actualización automática"
+    "build":  7,
+    "version":  "1.6",
+    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.6/Cara-B.apk",
+    "notes":  "Nuevo selector de modos, reproductor renovado, pistas globales y más niveles de Entrenamiento, Pasa el móvil con rondas ajustables y mejoras de diseño"
 }
