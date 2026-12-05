@@ -1,6 +1,6 @@
 {
-    "build":  8,
-    "version":  "1.7",
-    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.7/Cara-B.apk",
-    "notes":  "Actualización más fiable: la descarga se reanuda sola si se corta o se bloquea el móvil"
+    "build":  9,
+    "version":  "1.8",
+    "url":  "https://github.com/alvaro8rey/cara-b/releases/download/v1.8/Cara-B.apk",
+    "notes":  "Nuevo diseño de las pantallas de canción: escucha, voto y resultado en Desafío, Pasa el móvil y salas; Adivina como Entrenamiento; Entrenamiento con zoom y mandos de ±5 s y bucle; finales más compactos y orden de la Línea del tiempo."
 }
