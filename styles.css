@@ -10,7 +10,7 @@
 :root { --ink:#14110f; --ink2:#1e1a17; --line:#2d2723; --line2:#3a332e; --cream:#f2e9d8; --dim:#a89e8c; --dimmer:#7c7366;
         --signal:#ff5a2b; --signal-dark:#b93a12; --mustard:#f5b83d; --good:#5fcb8e; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:84px; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
 body { margin:0; background:var(--ink); color:var(--cream); font:500 17px/1.6 "Barlow",-apple-system,"Helvetica Neue",sans-serif;
        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
@@ -75,7 +75,7 @@ h2 { font-size:clamp(40px,6vw,64px); }
 .note { color:var(--dim); max-width:440px; }
 
 /* Secciones */
-section.block { position:relative; z-index:1; padding:70px 0; border-top:1px solid var(--line); }
+section.block { scroll-margin-top:-52px; position:relative; z-index:1; padding:70px 0; border-top:1px solid var(--line); }
 .block .head { max-width:640px; margin-bottom:40px; }
 .block .head p { color:var(--dim); font-size:20px; margin:14px 0 0; }
 .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
