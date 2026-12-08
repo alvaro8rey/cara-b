@@ -21,7 +21,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt=""><b>Cara <span>B</span></b></a>
-    <nav><a href="./" aria-current="page">Inicio</a><a href="./#como">Cómo se juega</a><a href="./#modos">Modos</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+    <nav><a href="./" aria-current="page">Inicio</a><a href="./#como">Cómo<span class="x"> se juega</span></a><a href="./#modos">Modos</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
   </div>
 </header>
 <div class="wrap">
@@ -146,6 +146,24 @@
     const link = "carab://challenge?r=" + encodeURIComponent(challenge) + (params.get("n") ? "&n=" + encodeURIComponent(params.get("n")) : "");
     setTimeout(() => { location.href = link; }, 300);
   }
+
+  // Menú: marca la sección que se está viendo (Inicio · Cómo se juega · Modos) mientras haces scroll.
+  (function () {
+    const nav = document.querySelectorAll(".top nav a");
+    const byHref = h => [...nav].find(a => a.getAttribute("href") === h);
+    const items = [[byHref("./"), null], [byHref("./#como"), document.getElementById("como")], [byHref("./#modos"), document.getElementById("modos")]];
+    function update() {
+      const y = window.scrollY + 140;
+      let current = items[0][0];
+      for (const [link, el] of items) if (el && el.offsetTop <= y) current = link;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items[2][0];
+      for (const [link] of items) { if (link === current) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current"); }
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    update();
+  })();
 </script>
 </body>
 </html>

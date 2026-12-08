@@ -33,8 +33,9 @@ h2 { font-size:clamp(40px,6vw,64px); }
 .brand b { font:800 30px/1 "Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.01em; }
 .brand b span { color:var(--signal); }
 .top nav a { margin-left:22px; text-decoration:none; color:var(--dim); font:700 12px "Space Mono",monospace; text-transform:uppercase; letter-spacing:.14em; }
+.top nav a { white-space:nowrap; border-bottom:2px solid transparent; padding-bottom:4px; }
 .top nav a:hover, .top nav a[aria-current] { color:var(--cream); }
-.top nav a[aria-current] { border-bottom:2px solid var(--signal); padding-bottom:4px; }
+.top nav a[aria-current] { border-bottom-color:var(--signal); }
 
 /* Botones */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 26px; border-radius:15px;
@@ -117,8 +118,14 @@ footer a { text-decoration:none; margin-right:18px; } footer a:hover { color:var
   .hero { grid-template-columns:minmax(0,1fr); padding-top:6px; text-align:left; }
   .art { order:-1; margin-bottom:4px; } .art .record { width:min(300px,70vw); }
   .steps, .modes { grid-template-columns:1fr; }
-  .top nav a:nth-child(2), .top nav a:nth-child(3) { display:none; }
-  .top nav a { margin-left:12px; font-size:11px; letter-spacing:.08em; }
+  .top nav a { margin-left:14px; font-size:11px; letter-spacing:.06em; }
+  .top nav a .x { display:none; }
   .brand { gap:8px; } .brand img { width:34px; height:34px; } .brand b { font-size:24px; white-space:nowrap; }
 }
 .page a.btn { color:var(--ink); text-decoration:none; }
+
+@media (max-width:560px) {
+  .brand b { display:none; }
+  .top nav a { margin-left:11px; font-size:10px; letter-spacing:.04em; }
+}
+@media (max-width:360px) { .top nav a { margin-left:8px; font-size:9.5px; } }
