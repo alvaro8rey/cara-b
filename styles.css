@@ -79,7 +79,7 @@ section.block { position:relative; z-index:1; padding:70px 0; border-top:1px sol
 .card h3 { font-size:36px; margin:14px 0 10px; }
 .card p { margin:0; color:var(--dim); }
 .card img.icon { height:54px; width:auto; display:block; margin-bottom:14px; }
-.modes { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.modes { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
 .modes .card h3 { font-size:32px; }
 .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .tag { font:700 11px "Space Mono",monospace; text-transform:uppercase; letter-spacing:.12em; padding:6px 11px; border-radius:999px; border:1.5px solid var(--line2); color:var(--dim); }

@@ -31,7 +31,6 @@
         <h1>¿Antes<br>o <em>después</em>?</h1>
         <p class="lead serif">Suena una canción. Tú adivinas si es de antes o de después que la anterior.</p>
         <div class="stores" id="stores"></div>
-        <p class="small mono">Sin cuentas · sin registros</p>
       </div>
 
       <div class="join" id="join">
@@ -73,7 +72,8 @@
     </div>
     <div class="modes">
       <article class="card"><img class="icon" src="img/disc_coin.svg" alt=""><h3>Con amigos</h3><p>Crea una sala, comparte el código o el QR y juega con hasta 16 personas. Modo Puntos o Eliminación, con discos para usar escudo, pista o atacar.</p><div class="tags"><span class="tag">Hasta 16</span><span class="tag">Escudo</span><span class="tag">Ataques</span></div></article>
-      <article class="card"><img class="icon" src="img/flame_streak.svg" alt=""><h3>Desafío sin fallar</h3><p>Tú solo contra tu racha: un fallo y se acaba. Ranking por décadas y un reto diario igual para todos.</p><div class="tags"><span class="tag">Reto diario</span><span class="tag">Ranking</span><span class="tag">Por décadas</span></div></article>
+      <article class="card"><img class="icon" src="img/flame_streak.svg" alt=""><h3>Desafío sin fallar</h3><p>Tú solo contra tu racha: un fallo y se acaba. Ranking por décadas, un reto diario igual para todos y modos distintos: Línea del tiempo, Fragmento creciente, Doble y Al revés.</p><div class="tags"><span class="tag">Reto diario</span><span class="tag">Ranking</span><span class="tag">Logros</span><span class="tag">6 modos</span></div></article>
+      <article class="card"><img class="icon" src="img/hint_fork.svg" alt=""><h3>Entrenamiento</h3><p>Aprende canciones por niveles, de las más conocidas a las más difíciles, y descubre las de cada década con pistas.</p><div class="tags"><span class="tag">Por niveles</span><span class="tag">Con pistas</span></div></article>
       <article class="card"><img class="icon" src="img/crown.svg" alt=""><h3>Más de 2.000 canciones</h3><p>De los años 50 a hoy: rock, pop, soul, urbano, electrónica y mucha música en español. Filtra por década, género o solo España.</p><div class="tags"><span class="tag">Años 50 → hoy</span><span class="tag">Con filtros</span></div></article>
     </div>
   </div>
@@ -136,6 +136,13 @@
     } else {
       document.getElementById("hint").textContent = "Cara B es una app para móvil. Abre este enlace desde tu móvil o escribe el código en la app.";
     }
+  }
+
+  // Enlace de reto de un amigo (?r=…): intenta abrir la app con el reto; si no está instalada, se ve esta página.
+  const challenge = params.get("r");
+  if (!code && challenge && (isIOS || isAndroid)) {
+    const link = "carab://challenge?r=" + encodeURIComponent(challenge) + (params.get("n") ? "&n=" + encodeURIComponent(params.get("n")) : "");
+    setTimeout(() => { location.href = link; }, 300);
   }
 </script>
 </body>
