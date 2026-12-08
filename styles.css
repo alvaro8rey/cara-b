@@ -10,7 +10,7 @@
 :root { --ink:#14110f; --ink2:#1e1a17; --line:#2d2723; --line2:#3a332e; --cream:#f2e9d8; --dim:#a89e8c; --dimmer:#7c7366;
         --signal:#ff5a2b; --signal-dark:#b93a12; --mustard:#f5b83d; --good:#5fcb8e; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:84px; }
 body { margin:0; background:var(--ink); color:var(--cream); font:500 17px/1.6 "Barlow",-apple-system,"Helvetica Neue",sans-serif;
        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
@@ -24,13 +24,17 @@ h1,h2,h3 { font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight
 h2 { font-size:clamp(40px,6vw,64px); }
 
 /* Cabecera */
-.top { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+.top { position:sticky; top:0; z-index:50; view-transition-name:site-header;
+  background:rgba(20,17,15,.82); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid rgba(242,233,216,.08); }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+@view-transition { navigation:auto; }
 .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
 .brand img { width:42px; height:42px; border-radius:11px; }
 .brand b { font:800 30px/1 "Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.01em; }
 .brand b span { color:var(--signal); }
 .top nav a { margin-left:22px; text-decoration:none; color:var(--dim); font:700 12px "Space Mono",monospace; text-transform:uppercase; letter-spacing:.14em; }
-.top nav a:hover { color:var(--cream); }
+.top nav a:hover, .top nav a[aria-current] { color:var(--cream); }
+.top nav a[aria-current] { border-bottom:2px solid var(--signal); padding-bottom:4px; }
 
 /* Botones */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 26px; border-radius:15px;
@@ -113,6 +117,8 @@ footer a { text-decoration:none; margin-right:18px; } footer a:hover { color:var
   .hero { grid-template-columns:minmax(0,1fr); padding-top:6px; text-align:left; }
   .art { order:-1; margin-bottom:4px; } .art .record { width:min(300px,70vw); }
   .steps, .modes { grid-template-columns:1fr; }
-  .top nav a:not(:last-child) { display:none; }
+  .top nav a:nth-child(2), .top nav a:nth-child(3) { display:none; }
+  .top nav a { margin-left:12px; font-size:11px; letter-spacing:.08em; }
+  .brand { gap:8px; } .brand img { width:34px; height:34px; } .brand b { font-size:24px; white-space:nowrap; }
 }
 .page a.btn { color:var(--ink); text-decoration:none; }
